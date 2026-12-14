@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { ActionMessageV1, ActionMessageV2 } from "./actionMessage";
-import { actionMessageV1to2 } from "./actionMessage";
+import type { ActionMessageV1, ActionMessageV2 } from "../src/actionMessage";
+import { actionMessageV1to2 } from "../src/actionMessage";
 
 const v1 = (contact: Partial<ActionMessageV1["contact"]>): ActionMessageV1 => ({
   actionId: 1,
