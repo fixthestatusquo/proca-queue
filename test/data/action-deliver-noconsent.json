@@ -1,0 +1,52 @@
+{
+  "schema": "proca:action:2",
+  "stage": "deliver",
+  "actionId": 1012,
+  "actionPageId": 20,
+  "campaignId": 30,
+  "orgId": 40,
+  "org": {
+    "name": "test-org",
+    "title": "Test Organisation"
+  },
+  "action": {
+    "actionType": "register",
+    "customFields": {
+      "comment": "hello"
+    },
+    "createdAt": "2026-01-01T10:00:00Z",
+    "testing": true
+  },
+  "contact": {
+    "contactRef": "ref-1012",
+    "firstName": "Bruce",
+    "lastName": "Wayne",
+    "email": "brucewayne@example.com",
+    "country": "MT",
+    "area": "MT"
+  },
+  "personalInfo": null,
+  "campaign": {
+    "title": "Test Campaign",
+    "name": "test-campaign",
+    "externalId": 7
+  },
+  "actionPage": {
+    "locale": "mt",
+    "name": "test-org/test-campaign",
+    "thankYouTemplate": "",
+    "thankYouTemplateRef": ""
+  },
+  "tracking": {
+    "source": "test",
+    "medium": "email",
+    "campaign": "local",
+    "content": "",
+    "location": "https://example.com/sign"
+  },
+  "privacy": {
+    "withConsent": false,
+    "emailStatus": null,
+    "emailStatusChanged": null
+  }
+}

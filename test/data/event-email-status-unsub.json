@@ -1,0 +1,51 @@
+{
+  "schema": "proca:event:2",
+  "eventType": "email_status",
+  "timestamp": "2026-01-03T12:00:00Z",
+  "actionId": 1001,
+  "actionPageId": 20,
+  "campaignId": 30,
+  "action": {
+    "actionType": "register",
+    "customFields": {
+      "comment": "hello"
+    },
+    "createdAt": "2026-01-01T10:00:00Z",
+    "testing": true
+  },
+  "actionPage": {
+    "locale": "lb",
+    "name": "test-org/test-campaign",
+    "thankYouTemplate": "",
+    "thankYouTemplateRef": ""
+  },
+  "campaign": {
+    "title": "Test Campaign",
+    "name": "test-campaign",
+    "externalId": 7
+  },
+  "supporter": {
+    "contact": {
+      "contactRef": "ref-1001",
+      "firstName": "Bruce",
+      "lastName": "Wayne",
+      "email": "brucewayne@example.com",
+      "country": "LU",
+      "area": "LU"
+    },
+    "privacy": {
+      "withConsent": true,
+      "optIn": true,
+      "givenAt": "2026-01-01T10:00:00Z",
+      "emailStatus": "unsub",
+      "emailStatusChanged": "2026-01-03T12:00:00Z"
+    }
+  },
+  "tracking": {
+    "source": "test",
+    "medium": "email",
+    "campaign": "local",
+    "content": "",
+    "location": "https://example.com/sign"
+  }
+}

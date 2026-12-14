@@ -34,19 +34,14 @@ The consumer passes messages to the handler/syncer, along with message metadata 
 ## Usage
 
 ```ts
-import { syncQueue, ActionMessage, Event } from '@proca/queue';
+import { syncQueue, ActionMessage, Event } from "@proca/queue";
 
 const handler = async (msg: ActionMessage | Event, meta: MessageMeta) => {
-  console.log('Received message:', msg, 'routingKey:', meta.routingKey);
+  console.log("Received message:", msg, "routingKey:", meta.routingKey);
   return true; // ACK
 };
 
-await syncQueue(
-  'amqps://user:pass@api.proca.app/proca_live',
-  'your-queue-name',
-  handler,
-  { concurrency: 5 }
-);
+await syncQueue("amqps://user:pass@api.proca.app/proca_live", "your-queue-name", handler, { concurrency: 5 });
 ```
 
 ## Consumer API
@@ -91,7 +86,7 @@ type ConsumerOpts = {
 The consumer tracks in-memory counters:
 
 ```ts
-import { count } from '@proca/queue';
+import { count } from "@proca/queue";
 
 console.log(count.ack); // number of successfully processed messages
 ```
@@ -123,3 +118,28 @@ npm install
 npm run build
 npm test
 ```
+
+## Testing
+
+Everything for testing is in `test/`.
+
+**1. Unit tests: `npm test`.** Fast, no setup. Run after every change.
+
+**2. Saved messages: `npm run feed`.** Runs the real `syncQueue` code on the message files in `test/data/`, without RabbitMQ (`test/dummy-rabbitmq.ts` stands in for it). For each file it prints what would happen on a real queue:
+
+- `ACK`: message handled
+- `REQUEUE`: put back on the queue once
+- `DROP`: already requeued, goes to dead-letter
+
+`test/data/` has one file per kind of message: actions (deliver, confirm, opt-out, no consent, double opt-in, encrypted, with targets), events (campaign updated, confirm created, email status), an unknown schema and invalid JSON.
+
+```bash
+npm run feed                                    # all files in test/data/
+npm run feed -- test/data/action-deliver.json   # only some files
+npm run feed -- --redelivered                   # as if each message was already requeued once
+npm run feed -- --syncer ./my-syncer.ts         # your own handler (default export)
+```
+
+**3. Live queue: `npm run test:integration`.** Connects to the production queue using the `PROCA_USERNAME`, `PROCA_PASSWORD` and `PROCA_QUEUE` environment variables, and prints the real messages. To take them from a `.env` file: `npx tsx --env-file=.env test/integration.ts`. Nothing is consumed: every message goes back on the queue. It loops until you stop it with Ctrl+C.
+
+Before committing: `npm run lint`, `npm test`, `npm run build`.

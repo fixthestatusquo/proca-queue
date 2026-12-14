@@ -1,0 +1,55 @@
+{
+  "schema": "proca:action:2",
+  "stage": "deliver",
+  "actionId": 1001,
+  "actionPageId": 20,
+  "campaignId": 30,
+  "orgId": 40,
+  "org": {
+    "name": "test-org",
+    "title": "Test Organisation"
+  },
+  "action": {
+    "actionType": "mail2target",
+    "customFields": {
+      "comment": "hello"
+    },
+    "createdAt": "2026-01-01T10:00:00Z",
+    "testing": true
+  },
+  "contact": {
+    "contactRef": "ref-1001",
+    "firstName": "Bruce",
+    "lastName": "Wayne",
+    "email": "brucewayne@example.com",
+    "country": "SI",
+    "area": "SI"
+  },
+  "personalInfo": null,
+  "campaign": {
+    "title": "Test Campaign",
+    "name": "test-campaign",
+    "externalId": 7
+  },
+  "actionPage": {
+    "locale": "sl",
+    "name": "test-org/test-campaign",
+    "thankYouTemplate": "",
+    "thankYouTemplateRef": ""
+  },
+  "tracking": {
+    "source": "test",
+    "medium": "email",
+    "campaign": "local",
+    "content": "",
+    "location": "https://example.com/sign"
+  },
+  "privacy": {
+    "withConsent": true,
+    "optIn": true,
+    "givenAt": "2026-01-01T10:00:00Z",
+    "emailStatus": null,
+    "emailStatusChanged": null
+  },
+  "targetExternalIds": ["abc-123", "def-456"]
+}

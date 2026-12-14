@@ -1,6 +1,6 @@
-import type { ActionMessage } from "./actionMessage";
-import type { Event } from "./events";
-import { syncQueue } from "./queue";
+import type { ActionMessage } from "../src/actionMessage";
+import type { Event } from "../src/events";
+import { syncQueue } from "../src/queue";
 
 const { PROCA_USERNAME, PROCA_PASSWORD, PROCA_QUEUE } = process.env;
 if (!PROCA_QUEUE) {
