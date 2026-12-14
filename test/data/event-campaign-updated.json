@@ -1,0 +1,19 @@
+{
+  "schema": "proca:event:2",
+  "eventType": "campaign_updated",
+  "timestamp": "2026-01-02T10:00:00Z",
+  "campaignId": 30,
+  "orgId": 40,
+  "campaign": {
+    "id": 30,
+    "externalId": 7,
+    "name": "test-campaign",
+    "title": "Test Campaign",
+    "contactSchema": "basic",
+    "config": {},
+    "org": {
+      "name": "test-org",
+      "title": "Test Organisation"
+    }
+  }
+}
