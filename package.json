@@ -31,8 +31,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "coverage": "vitest run --coverage",
-    "test:integration": "tsx src/test.ts",
-    "prepare": "husky"
+    "test:integration": "tsx test/integration.ts",
+    "prepare": "husky",
+    "feed": "tsx --tsconfig test/tsconfig.json test/feed.ts"
   },
   "keywords": [
     "petition",
