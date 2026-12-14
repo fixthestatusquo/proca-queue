@@ -59,7 +59,7 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@proca/crypto": "^3.4.0",
+    "@proca/crypto": "^4.0.0",
     "rabbitmq-client": "^5.2.0"
   },
   "gitHead": "635a7c1b39cd036c8d9fe111b3c9fd0c325eada6",
