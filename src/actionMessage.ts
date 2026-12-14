@@ -129,6 +129,7 @@ export type ActionMessageV2 = {
   privacy: PrivacyV2;
   schema: "proca:action:2";
   stage: ProcessStage;
+  targetExternalIds?: string[];
 };
 
 export const actionMessageV1to2 = (a1: ActionMessageV1): ActionMessage => {
