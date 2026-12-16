@@ -48,3 +48,16 @@ describe("actionMessageV1to2", () => {
     expect(() => actionMessageV1to2(v1({ payload: "not json" }))).toThrow(/invalid contact payload JSON/);
   });
 });
+
+describe("ActionMessageV2.targetExternalIds", () => {
+  const v2 = actionMessageV1to2(v1({})) as ActionMessageV2;
+
+  it("is optional", () => {
+    expect(v2.targetExternalIds).toBeUndefined();
+  });
+
+  it("keeps the list when present", () => {
+    const msg: ActionMessageV2 = { ...v2, targetExternalIds: ["abc-123", "def-456"] };
+    expect(msg.targetExternalIds).toEqual(["abc-123", "def-456"]);
+  });
+});
