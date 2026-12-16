@@ -156,24 +156,31 @@ If the `syncer`:
 Then:
 
 1. Error is logged
-2. Consumer closes
-3. Connection closes
-4. Process exits immediately
+2. The message is rejected without requeue (goes to the dead-letter / retry queue)
+3. Consumer closes
+4. Connection closes
+5. Process exits with code 1
 
 This is treated as a **permanent system failure**, not a message failure.
+
+The process also exits with code 1 on any consumer error: the channel closed by the server
+(e.g. ack timeout), the consumer cancelled, or a failed ack.
+Connection errors are only logged: the client reconnects by itself.
 
 ---
 
 ## 7. Shutdown Behavior
 
-On shutdown (`SIGINT`, `SIGTERM`, fatal error):
+On shutdown (`SIGINT`, `SIGTERM`, fatal error, consumer error):
 
-1. Consumer is closed
-2. RabbitMQ connection is closed
-3. Final ACK/NACK counters are logged
+1. Final ACK/NACK counters are logged
+2. Consumer is closed: it waits for messages still being processed
+3. RabbitMQ connection is closed
 4. Process exits
 
-Shutdown is graceful unless the process crashes unexpectedly.
+If closing takes more than **30 seconds** (e.g. a stuck handler), the process is forced to exit with code 1.
+Messages that were not acked go back to the queue.
+The process never stays alive with a dead consumer: run it with a supervisor that restarts it (e.g. systemd `Restart=always`).
 
 ---
 

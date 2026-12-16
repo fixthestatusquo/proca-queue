@@ -21,6 +21,9 @@ export const count: Counters = { queued: undefined, ack: 0, nack: 0 };
 
 let exiting = false;
 
+// longest wait for in-flight messages on shutdown, then force exit
+const EXIT_TIMEOUT = 30_000;
+
 // signals (SIGINT/SIGTERM) are a normal stop: 0, an explicit code is kept, anything else is an error: 1
 const exitCode = (evt: unknown): number => {
   if (typeof evt === "number") return evt;
@@ -31,6 +34,11 @@ const exitCode = (evt: unknown): number => {
 async function exitHandler(evtOrExitCodeOrError: number | string | Error): Promise<void> {
   if (exiting) process.exit(1); // second signal while closing: force exit
   exiting = true;
+  // consumer.close() waits for every running handler: a stuck one would keep the process alive forever
+  setTimeout(() => {
+    console.error(`still closing after ${EXIT_TIMEOUT / 1000}s, force exit`);
+    process.exit(1);
+  }, EXIT_TIMEOUT).unref();
   try {
     if (connection) {
       console.log("closing after processing", count.ack, "and rejecting", count.nack);
@@ -203,16 +211,19 @@ export const syncQueue = async (
         // if the syncer throw an error it's a permanent problem, we need to close
         console.error("fatal error processing:", e);
         // do not await: consumer.close() waits for in-flight handlers, including this one (deadlock)
-        setImmediate(() => exitHandler(e instanceof Error ? e : String(e)));
+        setImmediate(() => {
+          if (!exiting) exitHandler(e instanceof Error ? e : String(e));
+        });
         throw e;
       }
     }
   );
 
   sub.on("error", (err: any) => {
-    // Maybe the consumer was cancelled, or the connection was reset before a
-    // message could be acknowledged.
+    // the consumer was cancelled, the channel closed by the server, a message could not be acked,
+    // or a handler threw: exit, systemd restarts us. Unacked messages go back to the queue.
     console.log("rabbit error", err);
+    if (!exiting) exitHandler(err instanceof Error ? err : String(err));
   });
   consumer = sub; // global
   return {
