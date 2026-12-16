@@ -98,7 +98,9 @@ console.log(count.ack); // number of successfully processed messages
 - Invalid JSON → NACK → retry once → DLQ
 - Unknown schema → NACK → retry once → DLQ
 - Handler returns `false` → NACK → retry once → DLQ
-- Handler throws or misbehaves → **process exits immediately**
+- Handler throws or misbehaves → message to DLQ, **process exits** (code 1)
+- Consumer error (channel closed, ack timeout) → **process exits** (code 1)
+- Shutdown takes more than 30s → forced exit (code 1); unacked messages go back to the queue
 - No infinite retries
 
 Full details: see `workflow.md`.
